@@ -27,7 +27,7 @@
 @font-face{font-family:Gara;font-weight:400;font-style:italic;font-display:swap;src:url(eb-garamond-latin-400-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-2014,U+2018-201A,U+201C-201E,U+2026}
 :root{color-scheme:light;--hong:#fdece8;--giay:#fff5f1;--do:#a8302c;--muc:#451a18;--la:#1f4a36;--vang:#94610f}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--hong);color:var(--muc);font:18px/1.55 Gara,Georgia,serif;overflow-x:clip}
+html{-webkit-text-size-adjust:100%}button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}body{margin:0;background:var(--hong);color:var(--muc);font:18px/1.55 Gara,Georgia,serif;overflow-x:clip}
 h1,h2{font-family:Vibes,cursive;font-weight:400;line-height:1.12;margin:0;color:var(--do);text-wrap:balance}
 h2{font-size:clamp(38px,5vw,56px)}
 p{margin:0}
@@ -51,8 +51,8 @@ button,.pick{font:600 16px Gara,Georgia,serif;min-height:44px;padding:8px 18px;b
 .mo .loi{grid-row:2;grid-column:1;font-size:clamp(17px,1.7vw,22px);padding-bottom:8px}
 .mo .loi+.loi{grid-column:3}
 .mo .day{grid-row:5;grid-column:1/-1;padding-bottom:14px}.mo .hen{display:flex;justify-content:center;align-items:center;gap:14px;width:max-content;max-width:100%;margin:0 auto 12px;padding:4px 20px;background:rgba(255,245,241,.92);border-radius:4px;font-size:18px}.mo .hen b{font-size:30px;line-height:1.2;color:var(--vang);border-inline:1px solid var(--vang);padding:0 14px}
-@media(max-width:699px){.mo{grid-template:auto auto auto auto 1fr auto/1fr;padding-top:26px}.mo .loi,.mo .loi+.loi{grid-column:1;grid-row:1}.mo .loi+.loi{display:none}.mo .t{grid-row:2;font-size:min(12vw,64px);line-height:1.3}.mo .t i{display:inline}.mo .t+.t{grid-column:1;grid-row:3}.mo .day{grid-row:6}}
-#am{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:5}
+@media(max-width:699px){.mo{grid-template:auto auto auto auto 1fr auto/1fr;padding-top:26px}.mo .loi,.mo .loi+.loi{grid-column:1;grid-row:1}.mo .loi+.loi{display:none}.mo .t{grid-row:2;font-size:min(12.4vw,7.4vh,64px);line-height:1.28;font-weight:500}.mo .t i{display:inline}.mo .t+.t{grid-column:1;grid-row:3}.mo .day{grid-row:6}}
+#am{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:5;width:46px;height:46px;padding:0;border-radius:50%;display:grid;place-items:center;box-shadow:0 2px 10px rgba(70,20,15,.25)}#am[hidden]{display:none}#am .gach{display:none}#am.tat .gach{display:inline}
 </style>
 <div class="nen" role="img" aria-label="Ảnh cưới của Xuân Mạnh và Diệu Linh giữa những bông sen trắng"></div>
 <header class="mo">
@@ -62,13 +62,13 @@ button,.pick{font:600 16px Gara,Georgia,serif;min-height:44px;padding:8px 18px;b
 </header>
 <style>
 #la{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:2}
+@media(max-width:760px){#la svg:nth-child(2n){display:none}}
 #la svg{position:absolute;top:-90px;fill:#4d8f6c;stroke:#2f6b4d;stroke-width:1;animation:roi linear infinite}
 @keyframes roi{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(46px,30vh) rotate(70deg)}50%{transform:translate(-22px,60vh) rotate(150deg)}75%{transform:translate(38px,90vh) rotate(235deg)}100%{transform:translate(0,calc(100vh + 180px)) rotate(330deg)}}
-.hai article,.thu,.duoi{z-index:3}.hai article{position:relative}
-@media(prefers-reduced-motion:reduce){#la{display:none}}
+.hai article,.thu,@media(prefers-reduced-motion:reduce){#la{display:none}}
 </style>
 <div id="la" aria-hidden="true"></div>
-<button id="am" type="button" hidden>Tắt nhạc</button>
+<button id="am" type="button" hidden aria-label="Tắt nhạc"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.6"/><circle cx="17.5" cy="16" r="2.6"/><path class="gach" d="M3 3l18 18"/></svg></button>
 <audio id="nhac" src="nhac.mp3" loop autoplay preload="auto"></audio>
 
 <style>
@@ -79,10 +79,7 @@ button,.pick{font:600 16px Gara,Georgia,serif;min-height:44px;padding:8px 18px;b
 .man img{opacity:0;transition:opacity 1.4s}
 .man img.on{opacity:1}
 .man video{opacity:0}.man.co video{opacity:1}
-.duoi{position:absolute;left:0;right:0;bottom:0;padding:90px 38% 24px max(4vw,16px);background:linear-gradient(transparent,rgba(40,18,12,.62));color:#fff8f2}
-.cap{min-height:3em;font-size:clamp(18px,1.7vw,22px);font-style:italic;margin-bottom:12px;text-wrap:balance;text-shadow:0 1px 3px rgba(30,12,8,.85)}
 .nut{display:flex;flex-wrap:wrap;gap:8px}
-.duoi button,.thu button{background:rgba(255,248,240,.82)}
 .thu{position:absolute;right:max(3vw,16px);top:4.5%;bottom:4.5%;width:clamp(310px,29vw,420px);display:flex;flex-direction:column}
 .truc{flex:none;height:20px;margin:0 -16px;border-radius:6px;background:linear-gradient(#6b3a26,#3a1a10 50%,#1f0c07);border-inline:14px solid #2a110a;opacity:.88;box-shadow:0 4px 10px rgba(40,10,5,.35);position:relative;z-index:1}
 .giay{flex:1;min-height:0;display:flex;padding:26px 16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22'%3E%3Cg fill='none' stroke='%23f0c56a' stroke-opacity='.34'%3E%3Ccircle cx='22' cy='22' r='20'/%3E%3Ccircle cx='22' cy='22' r='14'/%3E%3Ccircle cx='22' cy='22' r='8'/%3E%3Ccircle cx='0' cy='11' r='20'/%3E%3Ccircle cx='0' cy='11' r='14'/%3E%3Ccircle cx='0' cy='11' r='8'/%3E%3Ccircle cx='44' cy='11' r='20'/%3E%3Ccircle cx='44' cy='11' r='14'/%3E%3Ccircle cx='44' cy='11' r='8'/%3E%3C/g%3E%3C/svg%3E"),rgba(160,26,28,.62)}
@@ -95,18 +92,24 @@ button,.pick{font:600 16px Gara,Georgia,serif;min-height:44px;padding:8px 18px;b
 .chay .noi1{margin-bottom:6px}
 .chay cite{display:block;margin-top:4px;font-size:15px;color:#74490a;font-style:normal}
 .chay>:first-child{padding-top:26vh}.chay>:last-child{padding-bottom:40vh}
-@media(max-width:760px){.canh{height:auto;min-height:0;display:flex;flex-direction:column;overflow:visible}.man{position:relative;inset:auto;height:56vh;height:56svh;overflow:hidden}.chay blockquote{font-size:17.5px;margin-inline:-4px}.cap{text-shadow:none}.duoi{position:static;order:3;padding:18px 16px 26px;background:none;color:var(--muc)}.canh{background:var(--giay)}.thu{position:relative;right:auto;top:auto;bottom:auto;width:auto;margin:-9vh 26px 0;height:66vh;height:66svh}.trong{background-color:rgba(255,247,232,.9)}.giay{background-color:rgba(160,26,28,.85)}.chay>:first-child{padding-top:12vh}.chay>:last-child{padding-bottom:30vh}}
-</style>
+@media(min-width:761px) and (min-aspect-ratio:1/1) and (max-aspect-ratio:3/2){.man img:nth-child(1),.man img:nth-child(3){object-position:82% 50%!important}.man img:nth-child(2){object-position:26% 50%!important}.man img:nth-child(4){object-position:62% 50%!important}}
+@media(max-width:760px),(max-aspect-ratio:1/1){
+.canh{height:auto;min-height:0;overflow:visible;background:var(--giay);padding-bottom:22px}
+.man{position:relative;inset:auto;height:54vh;height:54svh;min-height:300px;overflow:hidden}
+.canh{display:flex;flex-direction:column}.thu{position:relative;right:auto;top:auto;bottom:auto;width:auto;margin:-8vh auto 0;width:min(100% - 48px,560px);height:70vh;height:70svh;min-height:430px;max-height:640px}
+.giay{padding:20px 11px;background-color:rgba(160,26,28,.84)}.trong{padding:6px 6px 2px;border-width:12px;background-color:rgba(255,247,232,.92)}
+.giay h2{font-size:33px}
+.chay{overflow:hidden;font-size:17.5px;-webkit-mask:linear-gradient(transparent,#000 14%,#000 84%,transparent);mask:linear-gradient(transparent,#000 14%,#000 84%,transparent)}
+.chay blockquote{font-size:clamp(15.5px,4.5vw,18px);margin-inline:-6px;letter-spacing:-.01em}
+.chay>:first-child{padding-top:56px}.chay>:last-child{padding-bottom:30vh}
+}
+@media(max-height:500px) and (min-width:761px){.canh{min-height:460px}.giay{padding:16px 12px}.giay h2{font-size:28px}</style>
 <section class="canh" id="phim">
   <div class="man" id="man">
     <img src="canh1.jpg" class="on" style="object-position:52% 50%" alt="Kiếp trước: chàng bộ đội trao bông hoa đỏ cho cô thanh niên xung phong bên lũy tre">
     <img src="canh4.jpg" style="object-position:36% 50%" alt="Chàng sĩ quan đứng đợi trong mưa dưới gốc cây đề đầu ngõ, bố mẹ cô giáo vừa đi làm về">
     <img src="canh2.jpg" style="object-position:52% 50%" alt="Kiếp này: chàng sĩ quan và cô giáo gặp lại nhau dưới cây phượng trong sân trường">
     <img src="canh3.jpg" style="object-position:42% 50%" alt="Đoàn đón dâu đi bộ thành hàng qua đình làng, lũy tre và đầm sen">
-  </div>
-  <div class="duoi">
-    <p class="cap" id="cap"></p>
-    <div class="nut"><button id="play" type="button">Tạm dừng</button><button id="again" type="button">Xem từ đầu</button><button id="chu" type="button">Dừng chữ</button></div>
   </div>
   <div class="thu">
     <div class="truc"></div>
@@ -135,26 +138,24 @@ button,.pick{font:600 16px Gara,Georgia,serif;min-height:44px;padding:8px 18px;b
 
 <style>
 .anh{background:radial-gradient(46% 420px at 0 100%,rgba(178,220,203,.45),transparent),radial-gradient(46% 420px at 100% 0,rgba(178,220,203,.38),transparent),rgba(253,236,232,.9)}
-.anh h2{margin-bottom:24px;text-align:center}
-.khung{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-figure{margin:0;display:flex;flex-direction:column}
-figure:first-child{grid-column:span 2;grid-row:span 2}
-.o{position:relative;flex:1;aspect-ratio:4/5;border:6px solid var(--giay);overflow:hidden;display:block;background:#f9dcd6;box-shadow:0 4px 16px rgba(110,30,25,.16)}
-figure:first-child .o{aspect-ratio:auto}
-.o svg{position:absolute;inset:0;width:100%;height:100%}
-.o img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
-.o b{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);white-space:nowrap;display:grid;place-items:center}
-.o input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
-.o:focus-within{outline:3px solid var(--la)}
-.o.co b{display:none}
+.anh h2{margin-bottom:28px;text-align:center}
+.khung{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.8vw,24px)}
+figure{margin:0}
+figure img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;border:6px solid var(--giay);background:#f9dcd6;box-shadow:0 5px 18px rgba(110,30,25,.18)}
+figure:last-child{grid-column:1/-1;max-width:920px;width:100%;margin:8px auto 0}
+figure:last-child img{aspect-ratio:1000/665}
 figcaption{padding-top:8px;font-style:italic;text-align:center}
-@media(max-width:800px){.khung{grid-template-columns:1fr 1fr}figure:first-child .o{aspect-ratio:3/4}}
-@media(max-width:480px){.khung{gap:12px}.pick{padding:6px 12px;font-size:15px}}
+@media(max-width:760px){.khung{grid-template-columns:1fr 1fr}figure img{border-width:4px}}
 </style>
-<style>.khung{display:block;max-width:560px;margin:auto}figure:first-child .o{aspect-ratio:4/5}</style>
 <section class="band anh"><div class="in">
   <h2>Những bức ảnh đẹp của dâu và rể</h2>
-  <div class="khung" id="khung"><figure><div class="o"><img src="anh-doi.jpg" alt="Xuân Mạnh mặc lễ phục sĩ quan và Diệu Linh mặc áo dài trắng ngồi bên nhau giữa sen trắng"></div><figcaption>Xuân Mạnh và Diệu Linh</figcaption></figure></div>
+  <div class="khung">
+    <figure><img src="anh-doi.jpg" loading="lazy" decoding="async" alt="Xuân Mạnh mặc lễ phục sĩ quan và Diệu Linh mặc áo dài trắng ngồi bên nhau giữa sen trắng"><figcaption>Đôi ta</figcaption></figure>
+    <figure><img src="anh-gan-ten.jpg" loading="lazy" decoding="async" alt="Diệu Linh cài bảng tên lên lễ phục cho Xuân Mạnh"><figcaption>Chú bộ đội</figcaption></figure>
+    <figure><img src="anh-chao.jpg" loading="lazy" decoding="async" alt="Diệu Linh mỉm cười khi Xuân Mạnh giơ tay chào"><figcaption>Cô giáo</figcaption></figure>
+    <figure><img src="anh-dam-ngo.jpg" loading="lazy" decoding="async" alt="Hai bạn đứng bên bảng hoa lễ dạm ngõ ngày 6.12.2026"><figcaption>Ngày dạm ngõ</figcaption></figure>
+    <figure><img src="anh-gia-dinh.jpg" loading="lazy" decoding="async" alt="Hai bạn chụp cùng gia đình trong lễ dạm ngõ"><figcaption>Hai bên gia đình</figcaption></figure>
+  </div>
 </div></section>
 
 <style>
@@ -268,47 +269,33 @@ footer{background:var(--do);color:#fff1ec;text-align:center;padding:24px 16px 76
 const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* Nhạc */
 const nh=$('nhac');nh.volume=.8;
-let tat=false;const am=()=>{$('am').hidden=nh.paused&&!tat;$('am').textContent=nh.paused?'Mở lại nhạc':'Tắt nhạc'};
+let tat=false;const am=()=>{$('am').hidden=nh.paused&&!tat;$('am').setAttribute('aria-label',nh.paused?'Mở lại nhạc':'Tắt nhạc');$('am').classList.toggle('tat',nh.paused)};
 nh.onplay=nh.onpause=am;
 const bat=()=>{if(!tat&&nh.paused)nh.play().catch(()=>{})};
 /* Tự phát ngay khi mở; trình duyệt nào chặn thì phát ở lần chạm đầu tiên */
-bat();for(const e of['pointerdown','touchend','click','keydown'])addEventListener(e,x=>{if(x.target!==$('am'))bat()},{passive:true});
+bat();for(const e of['pointerdown','touchend','click','keydown'])addEventListener(e,x=>{if(!x.target.closest?.('#am'))bat()},{passive:true});
 $('am').onclick=()=>{tat=!nh.paused;tat?nh.pause():bat()};am();
 /* Phim: dùng phim.mp4 khi có, nếu chưa có thì chuyển cảnh bằng tranh */
 const man=$('man'),tranh=[...man.querySelectorAll('img')],HET=30;let MOC=[0,7,15,22];
-const CAP=['Kiếp trước, kháng chiến chống Pháp. Lời hẹn bên lũy tre còn dang dở.','Kiếp này, anh về tranh thủ, đứng mưa đợi em dưới gốc đề đầu ngõ.','Chàng sĩ quan và cô giáo. Lần này không ai phải quay đi.','Đón dâu qua đình làng, lũy tre, đầm sen. Mình nên nghĩa vợ chồng.'],CAPV=[0,2,3];
 let t=0,chay=!still,last=0,cu=-1,vd=null;
-const canh=()=>{const x=vd?vd.currentTime:t,i=MOC.filter(m=>x>=m).length-1;if(i!==cu){cu=i;$('cap').textContent=CAP[vd?CAPV[i]:i];tranh.forEach((e,k)=>e.classList.toggle('on',k===i))}
+const canh=()=>{const x=vd?vd.currentTime:t,i=MOC.filter(m=>x>=m).length-1;if(i!==cu){cu=i;tranh.forEach((e,k)=>e.classList.toggle('on',k===i))}
   if(!still&&!vd)tranh[i].style.transform=`scale(${1.04+(x-MOC[i])*.005})`};
-const nut=()=>$('play').textContent=(vd?!vd.paused:chay)?'Tạm dừng':'Phát phim';
 const v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.preload='auto';v.setAttribute('aria-label','Phim anime hai kiếp và cảnh đón dâu');
-v.onloadeddata=()=>{if(vd)return;vd=v;MOC=[0,5.6,9.8];cu=-1;tranh.forEach(e=>e.style.transform='');man.append(v);man.classList.add('co');v.onplay=v.onpause=nut;if(chay)v.play().catch(()=>{});nut()};
-$('play').onclick=()=>{if(vd)vd.paused?vd.play():vd.pause();else chay=!chay;nut()};
-const dau=()=>{if(vd){vd.currentTime=0;vd.play()}t=0;chay=true;nut()};
-$('again').onclick=dau;
+v.onloadeddata=()=>{if(vd)return;vd=v;MOC=[0,5.6,9.8];cu=-1;tranh.forEach(e=>e.style.transform='');man.append(v);man.classList.add('co');if(chay)v.play().catch(()=>{})};
+const dau=()=>{if(vd){vd.currentTime=0;vd.play()}t=0;chay=true};
 $('mo').onclick=()=>{bat();dau();$('phim').scrollIntoView({behavior:still?'auto':'smooth'})};
 /* Chữ chạy */
 const ch=$('chay');let run=!still,hold=0,pos=0;
-const nhan=()=>$('chu').textContent=run?'Dừng chữ':'Cho chữ chạy';
-$('chu').onclick=()=>{run=!run;pos=ch.scrollTop;nhan()};
-for(const e of['wheel','touchstart','pointerdown','keydown'])ch.addEventListener(e,()=>{hold=performance.now()+4000},{passive:true});
-const cuon=(n,dt)=>{if(!run||n<hold||ch.matches(':hover')){pos=ch.scrollTop;return}pos+=dt*.022;if(pos>=ch.scrollHeight-ch.clientHeight){hold=n+3500;ch.scrollTop=pos=0;return}ch.scrollTop=pos};
+const hep=matchMedia('(max-width:760px),(max-aspect-ratio:1/1)');
+for(const e of['wheel','touchstart','pointerdown','keydown'])ch.addEventListener(e,()=>{if(!hep.matches)hold=performance.now()+4000},{passive:true});
+ch.addEventListener('click',()=>{run=!run;pos=ch.scrollTop});
+const cuon=(n,dt)=>{if(!run||n<hold||(!hep.matches&&ch.matches(':hover'))){pos=ch.scrollTop;return}pos+=dt*.022;if(pos>=ch.scrollHeight-ch.clientHeight){hold=n+3500;ch.scrollTop=pos=0;return}ch.scrollTop=pos};
 const vong=n=>{const dt=Math.min(100,n-(last||n));last=n;cuon(n,dt);if(chay&&!vd)t=(t+dt/1000)%HET;canh();requestAnimationFrame(vong)};
-nut();nhan();canh();requestAnimationFrame(vong);
+canh();requestAnimationFrame(vong);
 /* Lá bồ đề mờ rơi */
 $('la').innerHTML=Array.from({length:13},(_,i)=>{const w=26+i*17%30,d=17+i*7%13;return `<svg viewBox="0 0 60 84" width="${w}" style="left:${(i*37+5)%97}%;opacity:${(.17+i%4*.05).toFixed(2)};animation-duration:${d}s;animation-delay:-${(i*5.3%d).toFixed(1)}s"><path d="M30 9C22-1 2 6 3 26 4 46 25 52 30 82 35 52 56 46 57 26 58 6 38-1 30 9Z"/><path d="M30 0V70M30 24 11 17M30 24 49 17M30 36 11 33M30 36 49 33M30 47 18 48M30 47 42 48" fill="none"/></svg>`}).join('');
 /* Chép số tài khoản */
 $('bao').onclick=e=>{const b=e.target.closest('button');if(b)navigator.clipboard.writeText(b.dataset.so).then(()=>{b.textContent='Đã chép';setTimeout(()=>b.textContent='Chép số tài khoản',2500)},()=>b.textContent='Không chép được, hãy nhập số ở trên')};
-/* Khung ảnh */
-const sen='<g fill="#f9e3de" stroke="#a8302c" stroke-width=".8"><path d="M50 62C38 64 27 58 23 47 34 47 44 52 50 62ZM50 62C62 64 73 58 77 47 66 47 56 52 50 62ZM50 62C36 56 32 42 36 32 44 36 49 44 50 62ZM50 62C64 56 68 42 64 32 56 36 51 44 50 62ZM50 62C42 48 43 34 50 24 57 34 58 48 50 62Z"/><path d="M50 62V84" fill="none"/></g>';
-const O=[''];
-$('khung').insertAdjacentHTML('beforeend',O.map((c,i)=>i?`<figure><label class="o" id="o${i}"><svg viewBox="0 0 100 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${sen}</svg><b class="pick">Chọn ảnh</b><input type="file" accept="image/*" id="f${i}" aria-label="Chọn ảnh cho khung ${c}"></label><figcaption>${c}</figcaption></figure>`:'').join(''));
-const dat=(i,src)=>{const o=$('o'+i);let m=o.querySelector('img');if(!m){m=new Image();o.insertBefore(m,o.querySelector('b'))}m.alt=O[i];m.src=src;o.classList.add('co')};
-for(let i=1;i<O.length;i++){
-  try{const s=localStorage.getItem('anh'+i);if(s)dat(i,s)}catch(e){}
-  $('f'+i).addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f),m=new Image();
-    m.onload=()=>{const k=Math.min(1,1000/Math.max(m.width,m.height)),c=document.createElement('canvas');c.width=m.width*k;c.height=m.height*k;c.getContext('2d').drawImage(m,0,0,c.width,c.height);const d=c.toDataURL('image/jpeg',.82);dat(i,d);URL.revokeObjectURL(u);try{localStorage.setItem('anh'+i,d)}catch(e){}};m.src=u});
-}
 }
 </script>
 </body>
